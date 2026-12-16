@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anish Raj R | White-label web design for agencies</title>
+<meta name="description" content="Senior web designer for marketing agencies. Business websites, online stores and funnels, designed and built. Funnels for Mike Tyson, Dan Bilzerian and Caitlyn Jenner. 20 years of experience, white-label.">
+<link rel="canonical" href="https://anishrajr.com/">
+<meta property="og:title" content="Anish Raj R | White-label web design for agencies">
+<meta property="og:description" content="Your client. My design. Your name on it.">
+<meta property="og:url" content="https://anishrajr.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a0a0b%22/%3E%3Ctext x=%225%22 y=%2223%22 font-family=%22Helvetica,Arial%22 font-weight=%22800%22 font-size=%2218%22 fill=%22%23f2f0eb%22%3EA%3C/text%3E%3Ccircle cx=%2224%22 cy=%2221%22 r=%223%22 fill=%22%23d4ff3f%22/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --bg:#0a0a0b; --fg:#f2f0eb; --accent:#d4ff3f;
+  --muted:rgba(242,240,235,.6); --faint:rgba(242,240,235,.42); --line:rgba(242,240,235,.1); --panel:rgba(242,240,235,.035);
+  --sans:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;
+  --serif:"Times New Roman",Times,Georgia,serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:clamp(20px,4vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--accent);color:var(--bg)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);vertical-align:middle}
+.big{font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.big i,.h2 i{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em}
+.h2{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.95;font-size:clamp(40px,6.4vw,96px)}
+.label{display:flex;align-items:center;gap:10px;color:var(--faint);margin-bottom:28px}
+section{padding:clamp(96px,12vw,180px) 0;border-top:1px solid var(--line)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:20px 0;background:rgba(10,10,11,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:800;font-size:16px;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.links{display:flex;gap:28px}
+.links a{color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--fg)}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.pill:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.nav .pill{background:rgba(10,10,11,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pill.solid{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.pill.solid:hover{background:var(--fg);border-color:var(--fg)}
+
+/* hero */
+.hero{min-height:calc(100svh - 150px);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:110px 0 90px;border:0;position:relative}
+.hero .eyebrow{color:var(--faint);letter-spacing:.34em;font-size:12px;margin-bottom:34px}
+.hero h1{font-size:clamp(40px,7.2vw,112px)}
+.hero h1 span{display:block}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:40px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--muted);font-family:var(--mono);font-size:12px}
+.hero-foot{position:absolute;left:0;right:0;bottom:20px}
+.hero-foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;text-align:left}
+.hero-foot p{max-width:330px;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--faint)}
+.hero-foot p b{color:var(--fg);font-weight:400}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.16,1,.3,1) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.36s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* names */
+.names{padding:34px 0 56px;text-align:center}
+.names .label{margin-bottom:14px}
+.namelist{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.4vw,36px);line-height:1.35;letter-spacing:-.01em;color:var(--fg)}
+.namelist b{font-weight:400;white-space:nowrap}
+.namelist span{color:var(--accent);font-style:normal;margin:0 .2em}
+
+
+/* hero canvas: grid + glow + selection + cursor */
+.hero{isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(242,240,235,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,240,235,.07) 1px,transparent 1px);
+  background-size:72px 72px;background-position:center center;
+  -webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 70% 75% at 50% 45%,#000 30%,transparent 100%)}
+.hero::after{content:"";position:absolute;left:50%;top:46%;width:min(900px,100vw);height:520px;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(212,255,63,.2),rgba(212,255,63,0));filter:blur(10px)}
+.mark{position:absolute;font-size:10px;letter-spacing:.1em;text-transform:none;color:var(--faint);opacity:0;animation:fade .6s ease 3.4s forwards}
+.mark-a{left:9%;top:150px}.mark-b{right:9%;top:calc(100% - 170px)}
+.selwrap{position:relative;display:block;width:fit-content;margin:0 auto;padding:16px 34px}
+.hero .proof{margin:56px auto 0;max-width:640px;color:var(--muted);font-size:clamp(15px,1.25vw,18px);line-height:1.55}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.big-pill{padding:15px 26px;font-size:13px}
+.sel{position:absolute;inset:0;border:1px solid var(--accent);pointer-events:none;clip-path:inset(0 100% 100% 0);animation:drag 1.1s cubic-bezier(.45,0,.2,1) 1.9s forwards}
+.sel i{position:absolute;width:7px;height:7px;background:var(--bg);border:1px solid var(--accent)}
+.sel i:nth-child(1){left:-4px;top:-4px}.sel i:nth-child(2){right:-4px;top:-4px}.sel i:nth-child(3){left:-4px;bottom:-4px}.sel i:nth-child(4){right:-4px;bottom:-4px}
+.sel{overflow:visible}
+.sel b{position:absolute;left:50%;bottom:-31px;transform:translateX(-50%);background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.04em;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;animation:fade .4s ease 3.05s forwards}
+.cursor{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;animation:cur 3.6s cubic-bezier(.45,0,.2,1) .7s forwards,idle 6s ease-in-out 4.3s infinite}
+.cursor svg{display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.cursor span{position:absolute;left:16px;top:20px;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:5px 5px 5px 1px;white-space:nowrap}
+@keyframes cur{
+  0%{opacity:0;left:118%;top:150%}
+  10%{opacity:1}
+  33%{left:-1%;top:-2%}
+  41%{left:-1%;top:-2%}
+  72%{left:100%;top:100%}
+  80%{left:100%;top:100%}
+  100%{opacity:1;left:var(--cx,103%);top:var(--cy,112%)}}
+@keyframes idle{0%,100%{translate:0 0}50%{translate:10px -8px}}
+@keyframes drag{to{clip-path:inset(-12px -12px -40px -12px)}}
+@keyframes fade{to{opacity:1}}
+
+/* statement */
+.statement .quote{font-family:var(--serif);font-style:italic;font-size:clamp(32px,4.6vw,66px);line-height:1.12;color:var(--muted);max-width:980px;letter-spacing:-.01em}
+.statement .quote em{color:var(--fg);font-style:italic}
+.statement .meta{margin-top:40px;display:flex;align-items:center;gap:10px;color:var(--faint)}
+
+/* work */
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px}
+.work-head p{max-width:380px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px}
+.card{display:block}
+.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#141416}
+.bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:rgba(242,240,235,.16)}
+.bar span{margin-left:12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--faint)}
+.view{position:relative;aspect-ratio:16/10;overflow:hidden;background-size:100% auto;background-position:top center;background-repeat:no-repeat}
+.view img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(0);transition:top .9s cubic-bezier(.65,0,.35,1),transform .9s cubic-bezier(.65,0,.35,1)}
+.card:hover .view img,.card.is-active .view img{top:100%;transform:translateY(-100%);transition-duration:var(--d,8s);transition-timing-function:linear}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+.cap h3{font-size:clamp(18px,1.7vw,24px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.cap .mono{color:var(--faint);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:-24px 0 48px}
+.tab{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--muted);font:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{color:var(--fg);border-color:var(--faint)}
+.tab.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.card[hidden]{display:none}
+.owner{margin-top:72px;padding-top:40px;border-top:1px solid var(--line);color:var(--muted)}
+.owner a{color:var(--fg);border-bottom:1px solid var(--accent)}
+.hint{margin-top:40px;color:var(--faint);text-align:center}
+
+
+/* more work: drag gallery */
+.more{margin-top:clamp(96px,10vw,160px)}
+.more-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.h3{font-size:clamp(32px,4vw,56px);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:1}
+.h3 .mono{font-size:12px;color:var(--faint);vertical-align:middle;letter-spacing:.14em}
+#work .tabs{margin:0 0 28px}
+.drag{--cols:3;--gap:28px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((min(100vw,1440px) - 2*var(--pad) - (var(--cols) - 1)*var(--gap))/var(--cols));gap:36px var(--gap);overflow-x:auto;padding:0 max(var(--pad),calc((100vw - 1440px)/2 + var(--pad))) 24px;scroll-snap-type:x mandatory;scroll-padding-left:max(var(--pad),calc((100vw - 1440px)/2 + var(--pad)));cursor:grab;scrollbar-width:none}
+.drag::-webkit-scrollbar{display:none}
+.drag.down{cursor:grabbing;scroll-snap-type:none}
+.drag.down .slide{pointer-events:none}
+.slide{min-width:0;scroll-snap-align:start;user-select:none;-webkit-user-drag:none}
+.slide[hidden]{display:none}
+.slide .shot{height:clamp(420px,38vw,600px);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#141416;position:relative}
+.slide .shot img{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;transition:top .9s cubic-bezier(.65,0,.35,1),transform .9s cubic-bezier(.65,0,.35,1)}
+.slide:hover .shot img,.slide.is-active .shot img{top:100%;transform:translateY(-100%);transition-duration:var(--d,8s);transition-timing-function:linear}
+.slide .tagx{position:absolute;left:14px;top:12px;z-index:2;font-size:10px;letter-spacing:.08em;text-transform:none;background:rgba(10,10,11,.82);padding:5px 9px;border-radius:6px;color:var(--fg)}
+.slide .meta{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.slide h3{font-size:clamp(16px,1.5vw,20px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.slide .meta .mono{color:var(--faint);white-space:nowrap}
+.draghint{color:var(--faint);margin-top:18px;display:flex;align-items:center;gap:20px}
+.dragbar{flex:1;height:2px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
+.dragbar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:2px;width:30%;transition:width .2s}
+.dragcount{color:var(--fg);min-width:64px;text-align:right}
+@media (max-width:900px){
+  .drag{--cols:1.25;--gap:16px;gap:32px var(--gap)}
+  .slide .shot{height:440px}
+  .mark{display:none}
+  .selwrap{padding:12px 14px}
+}
+
+/* services */
+.svc{display:grid;grid-template-columns:80px 1.1fr 1fr;gap:32px;padding:44px 0;border-top:1px solid var(--line)}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc .num{color:var(--accent)}
+.svc h3{font-size:clamp(28px,3.4vw,48px);font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.95}
+.svc p{color:var(--muted);max-width:460px}
+.svc ul{list-style:none;margin-top:20px;display:grid;gap:8px}
+.svc li{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--fg);display:flex;align-items:center;gap:10px}
+.svc li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line)}
+.step{padding:32px 28px 8px 0;border-right:1px solid var(--line)}
+.step+.step{padding-left:28px}
+.step:last-child{border-right:0}
+.step .mono{color:var(--accent)}
+.step h3{margin-top:28px;font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.step p{margin-top:10px;color:var(--muted);font-size:15px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;background:var(--panel)}
+.plan.hot{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.plan .mono{color:var(--faint)}
+.plan.hot .mono{color:rgba(10,10,11,.55)}
+.price{margin-top:28px;font-size:clamp(52px,5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.unit{margin-top:6px;font-family:var(--mono);font-size:12px;opacity:.6}
+.note{margin-top:18px;font-weight:700}
+.plan ul{list-style:none;margin:24px 0 32px;padding-top:24px;border-top:1px solid currentColor;border-color:rgba(127,127,127,.25);display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;align-items:center;font-size:15px}
+.plan li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+.plan.hot .pill{border-color:var(--bg)}
+.plan.hot li::before{background:var(--bg)}
+.plan.hot .pill:hover{background:var(--bg);color:var(--accent)}
+.plan .pill{justify-content:center}
+.small{margin-top:24px;color:var(--faint);font-size:14px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:64px}
+details{border-bottom:1px solid var(--line);padding:26px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;font-size:clamp(18px,1.6vw,22px);font-weight:700;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-family:var(--mono);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:14px;color:var(--muted);max-width:620px}
+
+/* contact */
+.contact{text-align:center}
+.contact .h2{font-size:clamp(44px,8vw,128px)}
+.mail{display:inline-block;margin-top:44px;font-size:clamp(22px,3vw,40px);font-weight:700;letter-spacing:-.02em;border-bottom:2px solid var(--accent);padding-bottom:6px;transition:color .2s}
+.mail:hover{color:var(--accent)}
+.contact .mono{margin-top:28px;color:var(--faint)}
+footer{border-top:1px solid var(--line);padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;color:var(--faint)}
+
+@media (max-width:900px){
+  .links{display:none}
+  .grid{grid-template-columns:1fr}
+  .work-head,.faq{display:block}
+  .work-head p{margin-top:20px}
+  .svc{grid-template-columns:1fr;gap:16px}
+  .steps,.plans{grid-template-columns:1fr}
+  .step,.step+.step{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .faq>div:first-child{margin-bottom:40px}
+  .hero-foot p{display:none}
+  .cap{flex-direction:column;gap:6px}
+  .chip{font-size:10px;padding:8px 12px;gap:8px;white-space:nowrap;letter-spacing:0}
+  .hide-sm{display:none}
+  .namelist{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}
+  .namelist span{display:none}
+  .cursor{--cx:68%;--cy:-24%}
+  .hero .selwrap h1{font-size:35px}
+  .hero h1{font-size:44px}
+  .hero-foot .wrap{justify-content:center}
+  footer .wrap{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){.sel{clip-path:none!important;animation:none!important}.sel b,.mark{opacity:1!important;animation:none!important}.cursor{display:none}.phone img{animation:none!important}.rise{animation:none;opacity:1;transform:none}.view img{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">ANISH RAJ R<span class="dot"></span></a>
+    <nav class="links mono">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contact" class="pill">Send a brief <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <span class="mark mark-a mono" aria-hidden="true" id="vp">1440 &times; 900</span>
+    <span class="mark mark-b mono" aria-hidden="true">x 0 &middot; y 0</span>
+    <div class="wrap">
+      <p class="mono eyebrow rise">Web design for agencies</p>
+      <div class="selwrap">
+        <h1 class="big rise d1"><span>Your client.</span><span>My design.</span><span>Your <i>name</i> on it.</span></h1>
+        <div class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><b>Hero / H1</b></div>
+        <div class="cursor" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 1.5 L19 12 L11 13.4 L7.2 21.5 Z" fill="#d4ff3f" stroke="#0a0a0b" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Anish</span></div>
+      </div>
+      <p class="proof rise d2">White-label website and funnel design for agencies. 20 years of experience. Clean Figma files your developers can build fast.</p>
+      <div class="ctas rise d3">
+        <a class="pill solid big-pill" href="mailto:anish@anishrajr.com?subject=Design%20brief">Send a brief <span aria-hidden="true">&rarr;</span></a>
+        <a class="pill big-pill" href="#work">See the work <span aria-hidden="true">&darr;</span></a>
+      </div>
+    </div>
+    <div class="hero-foot rise d4">
+      <div class="wrap">
+        <p></p>
+        <a href="#work" class="mono" style="color:var(--faint)">Scroll &darr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="names" aria-label="Funnels designed for">
+    <div class="wrap">
+      <p class="mono label" style="justify-content:center"><span class="dot"></span>Funnels designed for</p>
+      <p class="namelist"><b>Mike Tyson</b> <span>&middot;</span> <b>Dan Bilzerian</b> <span>&middot;</span> <b>Caitlyn Jenner</b> <span>&middot;</span> <b>Dan Fleyshman</b> <span>&middot;</span> <b>Dan Hollings</b></p>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <p class="quote">Agencies don't need another freelancer. They need a designer who <em>delivers on time, every time</em>, and makes the agency look good.</p>
+      <p class="mono meta"><span class="dot"></span>Design + build &middot; Email only, no meetings &middot; Your brand, not mine</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="work-head">
+        <div>
+          <p class="mono label"><span class="dot"></span>Selected work (21)</p>
+          <h2 class="h2">Pages that <i>sell.</i></h2>
+        </div>
+        <p>Business websites, online stores and sales funnels. Hover a card to scroll the full page, drag for more.</p>
+      </div>
+      <div class="tabs mono" role="tablist">
+        <button class="tab on" data-f="all">All</button><button class="tab" data-f="site">Business websites</button><button class="tab" data-f="store">Online stores</button><button class="tab" data-f="funnel">Funnels</button>
+      </div>
+    </div>
+    <div class="drag" id="drag">
+        <a class="slide" data-cat="funnel" href="work/mike-tyson.webp" style="--d:12s">
+          <div class="shot"><span class="tagx mono">sales-funnel / long-form</span><img src="work/mike-tyson.webp" alt="12 Rounds With Tyson, mike tyson sales funnel, full page" width="960" height="8000" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>12 Rounds With Tyson</h3><span class="mono">Mike Tyson sales funnel</span></div>
+        </a>
+        <a class="slide" data-cat="site" href="work/central-van.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">website / home</span><img src="work/central-van.webp" alt="Central Van Lines, moving company website, full page" width="960" height="7298" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Central Van Lines</h3><span class="mono">Moving company website</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/dan-bilzerian.webp" style="--d:13s">
+          <div class="shot"><span class="tagx mono">sales-funnel / membership</span><img src="work/dan-bilzerian.webp" alt="Sigma Society, dan bilzerian sales funnel, full page" width="960" height="9000" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Sigma Society</h3><span class="mono">Dan Bilzerian sales funnel</span></div>
+        </a>
+        <a class="slide" data-cat="site" href="work/abms.webp" style="--d:12s">
+          <div class="shot"><span class="tagx mono">website / home</span><img src="work/abms.webp" alt="America's Best Moving, moving company website, full page" width="960" height="7912" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>America's Best Moving</h3><span class="mono">Moving company website</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/caitlyn-jenner.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">sales-funnel / video-sales-letter</span><img src="work/caitlyn-jenner.webp" alt="The Love Within, caitlyn jenner course funnel, full page" width="960" height="7200" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>The Love Within</h3><span class="mono">Caitlyn Jenner course funnel</span></div>
+        </a>
+        <a class="slide" data-cat="site" href="work/district.webp" style="--d:10s">
+          <div class="shot"><span class="tagx mono">website / home</span><img src="work/district.webp" alt="District Moving Co, moving company website, full page" width="960" height="6075" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>District Moving Co</h3><span class="mono">Moving company website</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/dan-fleyshman.webp" style="--d:13s">
+          <div class="shot"><span class="tagx mono">sales-funnel / membership</span><img src="work/dan-fleyshman.webp" alt="Money Mondays, dan fleyshman membership funnel, full page" width="960" height="9000" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Money Mondays</h3><span class="mono">Dan Fleyshman membership funnel</span></div>
+        </a>
+        <a class="slide" data-cat="store" href="work/twilight-action.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">ecommerce / shopify</span><img src="work/twilight-action.webp" alt="Twilight Action, shopify store, full page" width="960" height="5556" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Twilight Action</h3><span class="mono">Shopify store</span></div>
+        </a>
+        <a class="slide" data-cat="store" href="work/snugshine.webp" style="--d:8s">
+          <div class="shot"><span class="tagx mono">ecommerce / shopify</span><img src="work/snugshine.webp" alt="Snugshine, shopify store, full page" width="960" height="3867" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Snugshine</h3><span class="mono">Shopify store</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/lumalite.webp" style="--d:16s">
+          <div class="shot"><span class="tagx mono">sales-page / supplement</span><img src="work/lumalite.webp" alt="LumaLite, supplement sales page, full page" width="960" height="6265" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>LumaLite</h3><span class="mono">Supplement sales page</span></div>
+        </a>
+        <a class="slide" data-cat="site" href="work/luma-naturals.webp" style="--d:9s">
+          <div class="shot"><span class="tagx mono">website / brand</span><img src="work/luma-naturals.webp" alt="Luma Naturals, supplement brand website, full page" width="960" height="2664" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Luma Naturals</h3><span class="mono">Supplement brand website</span></div>
+        </a>
+        <a class="slide" data-cat="site" href="work/armor-air.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">website / home</span><img src="work/armor-air.webp" alt="Armor Air, hvac company website, full page" width="960" height="7396" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Armor Air</h3><span class="mono">HVAC company website</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/the-plan.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">sales-page / long-form</span><img src="work/the-plan.webp" alt="The Plan, dan hollings sales page, full page" width="960" height="7200" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>The Plan</h3><span class="mono">Dan Hollings sales page</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/product-to-profits.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">sales-funnel / webinar</span><img src="work/product-to-profits.webp" alt="Product to Profits, amazon fba sales funnel, full page" width="960" height="7200" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Product to Profits</h3><span class="mono">Amazon FBA sales funnel</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/powerhouse-teams.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">sales-funnel / mastermind</span><img src="work/powerhouse-teams.webp" alt="Power House Teams, mastermind sales funnel, full page" width="960" height="7200" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Power House Teams</h3><span class="mono">Mastermind sales funnel</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/powerhouse-growth.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">application-funnel / landing</span><img src="work/powerhouse-growth.webp" alt="Power House Growth, application funnel, full page" width="960" height="7200" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Power House Growth</h3><span class="mono">Application funnel</span></div>
+        </a>
+        <a class="slide" data-cat="site" href="work/smart-profits.webp" style="--d:11s">
+          <div class="shot"><span class="tagx mono">website / home</span><img src="work/smart-profits.webp" alt="Smart Profits, coaching website, full page" width="960" height="7200" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Smart Profits</h3><span class="mono">Coaching website</span></div>
+        </a>
+        <a class="slide" data-cat="funnel" href="work/webinar-training.webp" style="--d:7s">
+          <div class="shot"><span class="tagx mono">webinar-funnel / registration</span><img src="work/webinar-training.webp" alt="Free Training, webinar funnel, full page" width="960" height="4155" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Free Training</h3><span class="mono">Webinar funnel</span></div>
+        </a>
+        <a class="slide" data-cat="store" href="work/glowing-snuggles.webp" style="--d:7s">
+          <div class="shot"><span class="tagx mono">ecommerce / home</span><img src="work/glowing-snuggles.webp" alt="Glowing Snuggles, online store, full page" width="960" height="4334" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Glowing Snuggles</h3><span class="mono">Online store</span></div>
+        </a>
+        <a class="slide" data-cat="store" href="work/perfect-haircare.webp" style="--d:6s">
+          <div class="shot"><span class="tagx mono">ecommerce / home</span><img src="work/perfect-haircare.webp" alt="The Perfect HairCare, online store, full page" width="960" height="3320" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>The Perfect HairCare</h3><span class="mono">Online store</span></div>
+        </a>
+        <a class="slide" data-cat="store" href="work/zeta-wear.webp" style="--d:5s">
+          <div class="shot"><span class="tagx mono">ecommerce / home</span><img src="work/zeta-wear.webp" alt="Zeta Wear, online store, full page" width="960" height="2874" loading="lazy" decoding="async"></div>
+          <div class="meta"><h3>Zeta Wear</h3><span class="mono">Online store</span></div>
+        </a>
+    </div>
+    <div class="wrap mono draghint"><span>&larr; Drag &rarr;</span><div class="dragbar" aria-hidden="true"><i id="dragfill"></i></div><span class="dragcount" id="dragcount">01 / 06</span></div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="mono label"><span class="dot"></span>What I do</p>
+      <h2 class="h2" style="margin-bottom:64px">Three things. Done <i>properly.</i></h2>
+      <div class="svc">
+        <p class="mono num">01</p>
+        <h3>Business websites</h3>
+        <div><p>Websites for local businesses, coaches, clinics, trades and service brands. Built to turn visitors into calls and bookings.</p>
+        <ul><li>Home page, desktop + mobile</li><li>Service, area and inner pages</li><li>Designed, or designed and built</li></ul></div>
+      </div>
+      <div class="svc">
+        <p class="mono num">02</p>
+        <h3>Online stores</h3>
+        <div><p>Store home, product and collection pages for ecommerce brands. Clean product photos, clear offers and an easy path to the cart.</p>
+        <ul><li>Home, collection + product page</li><li>Desktop + mobile</li><li>Designed, or designed and built</li></ul></div>
+      </div>
+      <div class="svc">
+        <p class="mono num">03</p>
+        <h3>Funnels and landing pages</h3>
+        <div><p>Opt-in, webinar, booking, sales and thank-you pages for your clients' ad campaigns. Clear offer, strong proof, one action per page.</p>
+        <ul><li>Desktop + mobile</li><li>Copy layout and hierarchy</li><li>Designed, or designed and built</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <p class="mono label"><span class="dot"></span>How it works</p>
+      <h2 class="h2">Simple for you. Invisible to your <i>client.</i></h2>
+      <div class="steps">
+        <div class="step"><p class="mono">Step 01</p><h3>Send the brief</h3><p>Email the client details, pages needed, brand files and examples. No meetings needed.</p></div>
+        <div class="step"><p class="mono">Step 02</p><h3>First draft</h3><p>Website in 5 working days, landing page in 3. Desktop and mobile, in Figma.</p></div>
+        <div class="step"><p class="mono">Step 03</p><h3>Two rounds of changes</h3><p>Share it with your client, send the feedback in one list, and I update it fast.</p></div>
+        <div class="step"><p class="mono">Step 04</p><h3>Handover</h3><p>A clean Figma file for your developer, or I build it and hand you the finished site.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="mono label"><span class="dot"></span>Pricing</p>
+      <h2 class="h2">Clear <i>prices.</i> No surprises.</h2>
+      <div class="plans">
+        <div class="plan">
+          <p class="mono">Website design</p>
+          <p class="price">$1,500</p><p class="unit">per website</p>
+          <p class="note">First website for a new agency: $990</p>
+          <ul><li>Home page, desktop + mobile</li><li>Service page + area page</li><li>Style guide for developers</li><li>2 rounds of changes</li></ul>
+          <a class="pill" href="mailto:anish@anishrajr.com?subject=Website%20design">Get started &rarr;</a>
+        </div>
+        <div class="plan hot">
+          <p class="mono">Monthly plan</p>
+          <p class="price">$3,000</p><p class="unit">per month</p>
+          <p class="note">Best for agencies with steady work</p>
+          <ul><li>Up to 2 websites or 4 landing pages</li><li>Priority turnaround</li><li>Mix and match each month</li><li>Cancel any time</li></ul>
+          <a class="pill" href="mailto:anish@anishrajr.com?subject=Monthly%20plan">Get started &rarr;</a>
+        </div>
+        <div class="plan">
+          <p class="mono">Funnel landing page</p>
+          <p class="price">$900</p><p class="unit">per page</p>
+          <p class="note">Opt-in, webinar, booking or sales page</p>
+          <ul><li>Desktop + mobile</li><li>Copy layout and hierarchy</li><li>Thank-you page design</li><li>2 rounds of changes</li></ul>
+          <a class="pill" href="mailto:anish@anishrajr.com?subject=Funnel%20landing%20page">Get started &rarr;</a>
+        </div>
+      </div>
+      <p class="small">Prices in USD. Online store, bigger website, or need it built? Send the brief for a quote. 50% to start, 50% on handover.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div>
+        <p class="mono label"><span class="dot"></span>Questions</p>
+        <h2 class="h2">Good to <i>know.</i></h2>
+      </div>
+      <div>
+        <details><summary>Is it really white-label?</summary><p>Yes. I never contact your clients and my name never appears on the work. You present it as your own.</p></details>
+        <details><summary>Do we need a call?</summary><p>No. Everything runs by email, so you always have it in writing. Send the brief, get your design back fast.</p></details>
+        <details><summary>Do you build the website too?</summary><p>Yes, if you want. Get design only (a clean Figma file for your developer), or I design and build it. Tell me which platform your team uses.</p></details>
+        <details><summary>How fast is the first draft?</summary><p>A website in 5 working days, a landing page in 3. Monthly plan clients get priority.</p></details>
+        <details><summary>What if my client wants changes?</summary><p>Two rounds of changes are included. Send the feedback in one list and I update it quickly.</p></details>
+        <details><summary>What about time zones?</summary><p>I work into the evening, so I overlap with US mornings and Australian afternoons. Brief in, design back while you sleep.</p></details>
+        <details><summary>How do we pay?</summary><p>50% to start and 50% on handover, by bank transfer, Wise or PayPal. The monthly plan is billed at the start of each month.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="mono label" style="justify-content:center"><span class="dot"></span>Taking 2 new agencies this month</p>
+      <h2 class="h2">Got a client project? Send the <i>brief.</i></h2>
+      <a class="mail" href="mailto:anish@anishrajr.com?subject=Design%20brief">anish@anishrajr.com</a>
+      <p class="mono">No meetings needed &middot; Reply within 24 hours with a time and price</p>
+      <p class="owner">Business owner, not an agency? I work with you directly too. <a href="mailto:anish@anishrajr.com?subject=My%20business%20website">Tell me about your business &rarr;</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono"><span>&copy; 2026 Anish Raj R</span><span>Web design for agencies</span></div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+  var f=t.dataset.f;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t)});
+  document.querySelectorAll('.slide').forEach(function(c){c.hidden=f!=='all'&&c.dataset.cat!==f});
+  document.getElementById('drag').scrollLeft=0;
+})});
+(function(){
+  var el=document.getElementById('drag'),down=false,moved=false,x0=0,s0=0;
+  el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
+  el.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;if(Math.abs(dx)>4){moved=true;el.classList.add('down')}el.scrollLeft=s0-dx});
+  window.addEventListener('pointerup',function(){down=false;el.classList.remove('down')});
+  el.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+  el.addEventListener('dragstart',function(e){e.preventDefault()});
+})();
+(function(){var v=document.getElementById('vp');function u(){v.textContent=innerWidth+' \u00d7 '+innerHeight}u();addEventListener('resize',u)})();
+(function(){
+  if(!window.matchMedia('(hover: none)').matches||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-active',e.isIntersecting)})},{threshold:.6});
+  document.querySelectorAll('.slide').forEach(function(c){io.observe(c)});
+})();
+
+(function(){
+  var el=document.getElementById('drag'),fill=document.getElementById('dragfill'),cnt=document.getElementById('dragcount');
+  function upd(){
+    var max=el.scrollWidth-el.clientWidth,p=max>0?el.scrollLeft/max:1;
+    fill.style.width=Math.max(8,(el.clientWidth/el.scrollWidth+p*(1-el.clientWidth/el.scrollWidth))*100)+'%';
+    var cols=Math.ceil([].filter.call(el.querySelectorAll('.slide'),function(x){return !x.hidden}).length/2);
+    var first=el.querySelector('.slide:not([hidden])'),cw=first?first.getBoundingClientRect().width+parseFloat(getComputedStyle(el).columnGap):1;
+    var shown=Math.max(1,Math.round(el.clientWidth/cw)),at=Math.min(cols,Math.round(el.scrollLeft/cw)+shown);
+    function z(n){return (n<10?'0':'')+n}
+    cnt.textContent=z(Math.min(at,cols))+' / '+z(cols);
+  }
+  el.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setTimeout(upd,30)})});
+  upd();
+})();
+</script>
+</body>
+</html>
